@@ -28,10 +28,16 @@ cv:
         end_date: 2026-08
 
       - institution: 세명대학교
-        area: "" # TODO: 전공
-        degree: "" # TODO: 학위
+        area: 컴퓨터학부
+        degree: 이학사
         start_date: 2020
         end_date: 2024
+
+      - institution: 대원대학교
+        area: 멀티미디어학과
+        degree: 전문학사
+        start_date: 2017
+        end_date: 2022
 
     Skills:
       - name: 인공지능
