@@ -1,0 +1,65 @@
+---
+layout: default
+---
+{% assign cur_lang = page.lang | default: site.lang %}
+{% assign t = site.data.i18n[cur_lang] %}
+{% assign base = '' %}
+{% if cur_lang == 'ko' %}{% assign base = '/ko' %}{% endif %}
+<div class="post home">
+  <header class="post-header">
+    <h1 class="post-title">
+      {% if t.name %}
+        <span class="font-weight-bold">{{ t.name }}</span>
+      {% else %}
+        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.last_name }}
+      {% endif %}
+    </h1>
+    <p class="desc">{{ page.subtitle }}</p>
+  </header>
+
+  <article>
+    {% if page.profile.image %}
+      {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+      <div class="profile float-right home-profile">
+        {% include figure.liquid loading="eager" path=profile_image_path class="img-fluid z-depth-1 rounded" alt=page.profile.alt avoid_scaling=true cache_bust=true %}
+        <a class="affiliation-logo" href="https://www.etri.re.kr/">
+          <img src="{{ '/assets/img/etri-logo.jpg' | relative_url }}" alt="ETRI" width="732" height="82">
+        </a>
+        <p>
+          {{ page.profile.affiliation -}}
+          <br>
+          {{ page.profile.location }}
+        </p>
+      </div>
+    {% endif %}
+
+    {{ content }}
+
+    <div class="social home-social">
+      <div class="contact-icons">{% social_links %}</div>
+    </div>
+
+    <section>
+      <div class="section-heading">
+        <h2>{{ t.home.ongoing_projects }}</h2>
+      </div>
+      {% include project_grid.liquid ongoing=true %}
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>{{ t.home.featured_projects }}</h2>
+        <a href="{{ base | append: '/projects/' | relative_url }}">{{ t.home.all_projects }} →</a>
+      </div>
+      {% include project_grid.liquid featured=true %}
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>{{ t.home.selected_publications }}</h2>
+        <a href="{{ base | append: '/publications/' | relative_url }}">{{ t.home.all_publications }} →</a>
+      </div>
+      {% include selected_papers.liquid %}
+    </section>
+  </article>
+</div>

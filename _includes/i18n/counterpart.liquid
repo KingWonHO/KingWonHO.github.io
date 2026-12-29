@@ -1,0 +1,25 @@
+{% comment %}
+  Finds the current page in the other language by URL: /x/ <-> /ko/x/.
+  Sets other_lang, counterpart_url and has_counterpart. Without a counterpart,
+  counterpart_url falls back to the other language's home page.
+{% endcomment %}
+{% assign cur_lang = page.lang | default: site.lang %}
+{% if cur_lang == 'ko' %}
+  {% assign other_lang = 'en' %}
+  {% assign other_home = '/' %}
+  {% assign counterpart_url = page.url | remove_first: '/ko' %}
+{% else %}
+  {% assign other_lang = 'ko' %}
+  {% assign other_home = '/ko/' %}
+  {% assign counterpart_url = page.url | prepend: '/ko' %}
+{% endif %}
+{% assign counterpart = site.pages | where: 'url', counterpart_url | first %}
+{% unless counterpart %}
+  {% assign counterpart = site.projects | where: 'url', counterpart_url | first %}
+{% endunless %}
+{% assign has_counterpart = false %}
+{% if counterpart %}
+  {% assign has_counterpart = true %}
+{% else %}
+  {% assign counterpart_url = other_home %}
+{% endif %}

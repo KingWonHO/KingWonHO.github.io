@@ -1,0 +1,12 @@
+---
+layout: cv
+permalink: /ko/cv/
+title: 이력
+description: 송원호의 이력입니다.
+nav: true
+nav_order: 3
+cv_format: rendercv
+cv_data: cv_ko # _data/cv_ko.yml
+cv_publications: true # _bibliography/papers.bib의 논문을 모두 표시
+# cv_pdf: /assets/pdf/cv_ko.pdf
+---
