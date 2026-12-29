@@ -1,0 +1,43 @@
+# 한국어 이력, /ko/cv/에 표시됩니다. 영문은 _data/cv.yml입니다.
+# 논문은 여기에 적지 않아도 _bibliography/papers.bib에서 자동으로 표시됩니다.
+# 공개 저장소이므로 전화번호와 집 주소는 적지 마세요.
+cv:
+  name: 송원호
+  headline: 한국전자통신연구원(ETRI) 석사후연수연구원
+  email: wonho@etri.re.kr
+  location: 대전
+  website: https://kingwonho.github.io/ko/
+
+  # 진행 중이면 end_date를 빼면 됩니다.
+  # Experience, Education 같은 항목 이름은 영어로 두세요. 화면에는 경력, 학력으로 나옵니다.
+  sections:
+    Experience:
+      - company: 한국전자통신연구원(ETRI)
+        position: 석사후연수연구원
+        location: 대전
+        start_date: 2026-08
+        summary: 과학치안ADX연구실
+        highlights:
+          - 전기차(EV) 소화시스템 AI 아키텍처 및 시스템 구축 연구
+
+    Education:
+      - institution: 국립창원대학교
+        area: 컴퓨터공학
+        degree: 공학석사
+        start_date: 2024-02
+        end_date: 2026-08
+
+      - institution: 세명대학교
+        area: "" # TODO: 전공
+        degree: "" # TODO: 학위
+        start_date: 2020
+        end_date: 2024
+
+    Skills:
+      - name: 인공지능
+        keywords: 컴퓨터비전, 음성분리, 멀티모달 프롬프팅, 화재예측
+
+    # Awards:
+    #   - title: 상 이름
+    #     date: 2025-06
+    #     awarder: 수여 기관

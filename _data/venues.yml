@@ -1,9 +1,5 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
-
-"PhysRev":
-  url: https://journals.aps.org/
-
-"Vision":
-  color: "#009f36"
+# Colors and links for the `abbr` badges in _bibliography/papers.bib, for example:
+# "Sci. Data":
+#   url: https://www.nature.com/sdata/
+#   color: "#00369f"
+{}

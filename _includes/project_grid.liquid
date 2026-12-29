@@ -1,0 +1,43 @@
+{% comment %}
+  Cards for the projects in the current language, ordered by `importance`.
+  Parameters:
+    ongoing=true   only projects with `ongoing: true`; without it they are left out
+    featured=true  only projects with `featured: true`
+{% endcomment %}
+{% assign cur_lang = page.lang | default: site.lang %}
+{% assign grid_projects = site.projects | where: 'lang', cur_lang | sort: 'importance' %}
+{% if include.ongoing %}
+  {% assign grid_projects = grid_projects | where: 'ongoing', true %}
+{% else %}
+  {% assign grid_projects = grid_projects | where_exp: 'p', 'p.ongoing != true' %}
+{% endif %}
+{% if include.featured %}
+  {% assign grid_projects = grid_projects | where: 'featured', true %}
+{% endif %}
+<div class="projects project-grid">
+  {% for project in grid_projects %}
+    <a href="{{ project.url | relative_url }}">
+      <div class="card h-100 hoverable">
+        {% if project.img %}
+          {% include figure.liquid loading="lazy" path=project.img sizes="300px" alt=project.title class="card-img-top" %}
+        {% endif %}
+        <div class="card-body">
+          <p class="project-meta">
+            {% if project.ongoing %}
+              {{ site.data.i18n[cur_lang].in_progress }}
+            {% else %}
+              {{ project.venue }} · {{ project.year }}
+            {% endif %}
+          </p>
+          <h3 class="card-title">{{ project.title }}</h3>
+          <p class="card-text">{{ project.description }}</p>
+          <ul class="project-topics">
+            {% for topic in project.topics %}
+              <li>{{ topic }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </a>
+  {% endfor %}
+</div>

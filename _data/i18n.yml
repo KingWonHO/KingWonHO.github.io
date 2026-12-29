@@ -1,0 +1,61 @@
+# Interface text for the two languages. Page content lives in _pages/ and _pages/ko/.
+en:
+  switch_to: 한국어
+  switch_label: 한국어로 보기
+  in_progress: In progress
+  nav:
+    about: About
+  home:
+    ongoing_projects: Current projects
+    featured_projects: Featured research
+    all_projects: All projects
+    selected_publications: Selected publications
+    all_publications: All publications
+  cv:
+    contact: Contact information
+    name: Name
+    title: Title
+    email: Email
+    phone: Phone
+    location: Location
+    website: Website
+    summary: Summary
+    present_suffix: "- Present"
+    publications: Publications
+    sections: {}
+
+ko:
+  name: 송원호 # shown instead of first_name/last_name from _config.yml
+  switch_to: English
+  switch_label: View in English
+  in_progress: 진행 중
+  nav:
+    about: 소개
+  home:
+    ongoing_projects: 진행 중인 프로젝트
+    featured_projects: 주요 연구
+    all_projects: 전체 프로젝트
+    selected_publications: 대표 논문
+    all_publications: 전체 논문
+  cv:
+    contact: 기본 정보
+    name: 이름
+    title: 직함
+    email: 이메일
+    phone: 전화
+    location: 위치
+    website: 웹사이트
+    summary: 소개
+    present_suffix: "- 현재"
+    publications: 논문
+    # _data/cv_ko.yml keeps the English section keys because the CV template picks
+    # a renderer by key. The headings shown on the page come from this map.
+    sections:
+      Experience: 경력
+      Education: 학력
+      Awards: 수상
+      Skills: 기술
+      Languages: 언어
+      Interests: 관심 분야
+      Certificates: 자격증
+      Projects: 프로젝트
