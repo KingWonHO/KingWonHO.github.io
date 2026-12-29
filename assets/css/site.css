@@ -1,0 +1,119 @@
+/* Site-specific styles. Colors come from the theme's --global-* variables, so dark mode follows automatically. */
+
+/* Korean: break lines between words, not inside them. */
+
+.home section {
+  clear: both;
+  margin-top: 3rem;
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+}
+
+.project-grid + h2 {
+  margin-top: 3rem;
+}
+
+.project-grid .card-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.project-grid .card-text {
+  color: var(--global-text-color);
+  font-size: 0.95rem;
+}
+
+.project-meta {
+  margin: 0 0 0.35rem;
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+}
+
+.project-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-topics li {
+  margin: 0;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 1rem;
+  color: var(--global-text-color-light);
+  font-size: 0.75rem;
+}
+
+.home h2,
+.post article > h2 {
+  font-size: 1.6rem;
+}
+
+.home-profile {
+  max-width: 220px;
+  font-size: 0.9rem;
+}
+
+.home-profile p {
+  margin: 0.5rem 0 0;
+}
+
+/* The logo is a JPG on white, so it keeps a white background in dark mode. */
+.affiliation-logo {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.25rem;
+  background: #fff;
+}
+
+.affiliation-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.social.home-social {
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.social.home-social .contact-icons {
+  font-size: 2rem;
+}
+
+/* On phones the photo sits above the text instead of squeezing it. */
+@media (max-width: 575.98px) {
+  .profile.home-profile.float-right {
+    float: none;
+    width: 180px;
+    margin: 0 0 1.25rem;
+  }
+}
+
+/* The CV entries are list items, but the dates already mark each one. */
+.cv .card .list-group {
+  padding-left: 0.75rem;
+  list-style: none;
+}
