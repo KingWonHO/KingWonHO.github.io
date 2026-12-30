@@ -127,6 +127,16 @@
   font-size: 1rem;
 }
 
+/* Year headings: the theme uses the pale divider color, which is hard to read. */
+.publications .pub-group h2.bibliography {
+  color: var(--global-text-color-light);
+}
+
+/* The site owner's name is underlined by the theme; make it bold as well. */
+.publications .author > em {
+  font-weight: 700;
+}
+
 .pub-group + .pub-group {
   margin-top: 3rem;
 }
