@@ -27,8 +27,6 @@ jobs:
       - name: Install RenderCV
         run: |
           pip install -r requirements.txt
-          # Korean paper titles need a font with Hangul
-          sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
       - name: RenderCV
         run: |
           cv_file=$(find _data  -maxdepth 1 -type f \( -name "cv.yaml" -o -name "cv.yml" \))
