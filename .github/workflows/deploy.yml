@@ -55,13 +55,23 @@ on:
       - "!docs/FAQ.md"
       - "!docs/INSTALL.md"
       - "!README.md"
+  # The CV PDF is committed by a workflow, which does not trigger a push deploy, so deploy again once it is rendered.
+  workflow_run:
+    workflows: [Render a CV]
+    types: [completed]
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# Deploys of the same branch wait for each other, so an older build never replaces a newer one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-24.04 # the pinned Ruby version has no build for newer runner images
     steps:

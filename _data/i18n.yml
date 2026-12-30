@@ -12,6 +12,7 @@ en:
     selected_publications: Selected publications
     all_publications: All publications
   cv:
+    pdf: PDF
     contact: Contact information
     name: Name
     title: Title
@@ -38,6 +39,7 @@ ko:
     selected_publications: 대표 논문
     all_publications: 전체 논문
   cv:
+    pdf: 영문 PDF # the PDF is rendered from _data/cv.yml only
     contact: 기본 정보
     name: 이름
     title: 직함
