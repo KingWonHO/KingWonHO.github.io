@@ -33,10 +33,16 @@ cv:
         end_date: 2026-08
 
       - institution: Semyung University
-        area: "" # TODO: major
-        degree: "" # TODO: degree
-        start_date: 2020
+        area: Computer Science
+        degree: Bachelor of Science
+        start_date: 2022
         end_date: 2024
+
+      - institution: Daewon University College
+        area: Multimedia
+        degree: Associate degree
+        start_date: 2017
+        end_date: 2022
 
     Skills:
       - name: Artificial intelligence
