@@ -30,6 +30,8 @@ en:
 
 ko:
   name: 송원호 # shown instead of first_name/last_name from _config.yml
+  # For search engines, on pages without their own description. English pages use the one in _config.yml.
+  description: ETRI 석사후연수연구원 송원호의 포트폴리오. 프로젝트, 논문, 이력을 소개합니다.
   switch_to: English
   switch_label: View in English
   in_progress: 진행 중
