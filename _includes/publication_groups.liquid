@@ -1,0 +1,27 @@
+{% comment %}
+  International and domestic papers under separate headings. A paper is domestic when its entry in papers.bib has
+  region={domestic}; every other paper is international. bin/add_publications_to_cv.py applies the same rule to the PDF.
+  Set compact=true inside the CV card: smaller headings and no year groups.
+{% endcomment %}
+{% assign pub_lang = page.lang | default: site.lang %}
+{% assign pub_t = site.data.i18n[pub_lang].publications %}
+<div class="publications">
+  <section class="pub-group">
+    {% if include.compact %}
+      <h4 class="pub-group-title">{{ pub_t.international }}</h4>
+      {% bibliography --group_by none --query @*[region!=domestic] %}
+    {% else %}
+      <h2 class="pub-group-title">{{ pub_t.international }}</h2>
+      {% bibliography --query @*[region!=domestic] %}
+    {% endif %}
+  </section>
+  <section class="pub-group">
+    {% if include.compact %}
+      <h4 class="pub-group-title">{{ pub_t.domestic }}</h4>
+      {% bibliography --group_by none --query @*[region=domestic] %}
+    {% else %}
+      <h2 class="pub-group-title">{{ pub_t.domestic }}</h2>
+      {% bibliography --query @*[region=domestic] %}
+    {% endif %}
+  </section>
+</div>

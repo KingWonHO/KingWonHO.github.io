@@ -221,7 +221,7 @@
           <a class="anchor" id="publications"></a>
           <div class="card mt-3 p-3">
             <h3 class="card-title font-weight-medium">{{ t.publications }}</h3>
-            <div class="publications">{% bibliography --group_by none %}</div>
+            {% include publication_groups.liquid compact=true %}
           </div>
         {% endif %}
 
