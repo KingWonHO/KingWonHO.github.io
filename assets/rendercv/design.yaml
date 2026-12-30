@@ -14,3 +14,5 @@ design:
       # The default puts the degree in a narrow column that breaks "Master of Engineering" over five lines.
       main_column: "**INSTITUTION**, DEGREE_WITH_AREA\nSUMMARY\nHIGHLIGHTS"
       degree_column: null
+    publication_entry:
+      main_column: "**TITLE**\nAUTHORS\n*JOURNAL* URL\nSUMMARY"
