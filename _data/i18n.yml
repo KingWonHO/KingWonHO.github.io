@@ -39,7 +39,7 @@ ko:
     selected_publications: 대표 논문
     all_publications: 전체 논문
   cv:
-    pdf: 영문 PDF # the PDF is rendered from _data/cv.yml only
+    pdf: 영문 PDF # only the English CV is rendered as a PDF
     contact: 기본 정보
     name: 이름
     title: 직함

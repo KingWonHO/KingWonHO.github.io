@@ -1,4 +1,5 @@
 nbconvert
+pybtex
 pyyaml
 rendercv[full]
 scholarly
