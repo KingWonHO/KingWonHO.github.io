@@ -1,6 +1,6 @@
 {% comment %}
   Local override of al_folio_cv: localized headings, RenderCV's `headline` and `location` fields, a data file per language
-  (page.cv_data) and publications taken from the bibliography (page.cv_publications).
+  (page.cv_data), a text label on the PDF link and publications taken from the bibliography (page.cv_publications).
 {% endcomment %}
 {% assign cur_lang = page.lang | default: site.lang %}
 {% assign t = site.data.i18n[cur_lang].cv %}
@@ -30,9 +30,10 @@
           {% endif %}
           target="_blank"
           rel="noopener noreferrer"
-          class="float-right"
+          class="cv-pdf float-right"
         >
-          <i class="fa-solid fa-file-pdf"></i>
+          <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+          {{ t.pdf }}
         </a>
       {% endif %}
     </h1>

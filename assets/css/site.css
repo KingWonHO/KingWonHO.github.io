@@ -121,3 +121,8 @@
   padding-left: 0.75rem;
   list-style: none;
 }
+
+.post-title .cv-pdf {
+  margin-top: 1rem;
+  font-size: 1rem;
+}

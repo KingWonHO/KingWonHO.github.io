@@ -8,5 +8,5 @@ nav_order: 3
 cv_format: rendercv
 cv_data: cv # _data/cv.yml
 cv_publications: true # appends every entry of _bibliography/papers.bib
-# cv_pdf: /assets/pdf/cv.pdf
+cv_pdf: /assets/rendercv/rendercv_output/Wonho_Song_CV.pdf # rendered from _data/cv.yml by .github/workflows/render-cv.yml
 ---
