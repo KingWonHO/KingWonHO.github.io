@@ -122,3 +122,27 @@
   margin-top: 1rem;
   font-size: 1rem;
 }
+
+/* Year headings: the theme uses the pale divider color, which is hard to read. */
+.publications .pub-group h2.bibliography {
+  color: var(--global-text-color-light);
+}
+
+/* The site owner's name is underlined by the theme; make it bold as well. */
+.publications .author > em {
+  font-weight: 700;
+}
+
+.pub-group + .pub-group {
+  margin-top: 3rem;
+}
+
+h4.pub-group-title {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+/* The publication search hides entries one by one; hide a group once nothing in it matches. */
+.pub-group:not(:has(.bibliography > li:not(.unloaded))) {
+  display: none;
+}
