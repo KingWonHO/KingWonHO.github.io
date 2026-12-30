@@ -8,6 +8,8 @@ design:
   sections:
     show_time_spans_in: [] # "6 months" would go stale between renders
   templates:
+    experience_entry:
+      main_column: "**COMPANY**\nPOSITION\nSUMMARY\nHIGHLIGHTS"
     education_entry:
       # The default puts the degree in a narrow column that breaks "Master of Engineering" over five lines.
       main_column: "**INSTITUTION**, DEGREE_WITH_AREA\nSUMMARY\nHIGHLIGHTS"
