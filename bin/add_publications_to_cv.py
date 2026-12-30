@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Print _data/cv.yml with a Publications section built from _bibliography/papers.bib.
+"""Print _data/cv.yml with publication sections built from _bibliography/papers.bib.
 
 RenderCV reads only one YAML file, so this lets the PDF list the same papers as the website
 without copying them by hand. Used by .github/workflows/render-cv.yml. Run from the repository root:
@@ -62,11 +62,16 @@ def to_publication(entry, scholar):
 def main():
     cv = load_yaml(CV_FILE)
     scholar = load_yaml(CONFIG_FILE)["scholar"]
-    entries = parse_file(BIB_FILE, bib_format="bibtex").entries.values()
-    publications = [to_publication(entry, scholar) for entry in entries]
-    # Newest first; papers of the same year keep their order in the .bib file, as on the website.
-    publications.sort(key=lambda publication: -publication["date"])
-    cv["cv"]["sections"]["Publications"] = publications
+    international, domestic = [], []
+    for entry in parse_file(BIB_FILE, bib_format="bibtex").entries.values():
+        # Same rule as _includes/publication_groups.liquid.
+        group = domestic if entry.fields.get("region") == "domestic" else international
+        group.append(to_publication(entry, scholar))
+    sections = {"International Publications": international, "Domestic Publications (Korea)": domestic}
+    for title, publications in sections.items():
+        if publications:
+            # Newest first; papers of the same year keep their order in the .bib file, as on the website.
+            cv["cv"]["sections"][title] = sorted(publications, key=lambda publication: -publication["date"])
     sys.stdout.reconfigure(encoding="utf-8")
     yaml.safe_dump(cv, sys.stdout, allow_unicode=True, sort_keys=False, width=1000)
 

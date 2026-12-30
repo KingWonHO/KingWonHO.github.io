@@ -11,6 +11,9 @@ en:
     all_projects: All projects
     selected_publications: Selected publications
     all_publications: All publications
+  publications:
+    international: International
+    domestic: Domestic (Korea)
   cv:
     pdf: PDF
     contact: Contact information
@@ -38,6 +41,9 @@ ko:
     all_projects: 전체 프로젝트
     selected_publications: 대표 논문
     all_publications: 전체 논문
+  publications:
+    international: 국외
+    domestic: 국내
   cv:
     pdf: 영문 PDF # only the English CV is rendered as a PDF
     contact: 기본 정보
