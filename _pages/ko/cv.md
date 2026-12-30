@@ -2,7 +2,6 @@
 layout: cv
 permalink: /ko/cv/
 title: 이력
-description: 송원호의 이력입니다.
 nav: true
 nav_order: 3
 cv_format: rendercv

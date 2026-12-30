@@ -2,7 +2,6 @@
 layout: cv
 permalink: /cv/
 title: CV
-description: Curriculum vitae of Wonho Song.
 nav: true
 nav_order: 3
 cv_format: rendercv

@@ -2,7 +2,6 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: Current work and published research.
 nav: true
 nav_order: 1
 ---
